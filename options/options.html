@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playmobil Notizblock - Einstellungen</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      margin-bottom: 30px;
+      color: #2980b9;
+    }
+    
+    h2 {
+      margin: 30px 0 15px;
+      font-size: 18px;
+    }
+    
+    .section {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .template-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+    
+    .template-icon {
+      font-size: 24px;
+    }
+    
+    .template-info {
+      flex: 1;
+    }
+    
+    .template-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .template-url {
+      font-size: 12px;
+      color: #666;
+      word-break: break-all;
+    }
+    
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #2980b9;
+    }
+    
+    .btn-danger {
+      background: #e74c3c;
+      color: white;
+    }
+    
+    .btn-danger:hover {
+      background: #c0392b;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .form-group {
+      flex: 1;
+    }
+    
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+    
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    
+    .form-group input:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+    
+    .help-text {
+      background: #e8f4fd;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+    }
+    
+    .help-text code {
+      background: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    
+    #status {
+      padding: 10px;
+      border-radius: 6px;
+      margin-top: 15px;
+      display: none;
+    }
+    
+    #status.success {
+      display: block;
+      background: #d4edda;
+      color: #155724;
+    }
+    
+    #status.error {
+      display: block;
+      background: #f8d7da;
+      color: #721c24;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧱 Playmobil Notizblock - Einstellungen</h1>
+  
+  <div class="section">
+    <h2>Link-Vorlagen</h2>
+    <p>Definiere URL-Vorlagen für schnellen Zugriff auf verschiedene Quellen.</p>
+    
+    <div id="templates-list"></div>
+    
+    <h3 style="margin: 20px 0 10px;">Neue Vorlage hinzufügen:</h3>
+    <div class="form-row">
+      <div class="form-group" style="flex: 0 0 80px;">
+        <label>Icon</label>
+        <input type="text" id="new-icon" placeholder="🔗" maxlength="2">
+      </div>
+      <div class="form-group" style="flex: 0 0 150px;">
+        <label>Name</label>
+        <input type="text" id="new-name" placeholder="z.B. PlaymoDB">
+      </div>
+      <div class="form-group">
+        <label>URL-Vorlage</label>
+        <input type="text" id="new-url" placeholder="https://example.com/part/{partNumber}">
+      </div>
+    </div>
+    <button class="btn btn-primary" id="btn-add">+ Vorlage hinzufügen</button>
+    
+    <div class="help-text">
+      <strong>Platzhalter:</strong><br>
+      <code>{partNumber}</code> - Wird durch die Produktnummer ersetzt
+    </div>
+  </div>
+  
+  <div class="section">
+    <h2>Daten verwalten</h2>
+    <p>Exportiere oder lösche alle gespeicherten Daten.</p>
+    <div style="margin-top: 15px; display: flex; gap: 10px;">
+      <button class="btn btn-primary" id="btn-export-all">Alle Daten exportieren (JSON)</button>
+      <button class="btn btn-danger" id="btn-clear-all">Alle Einträge löschen</button>
+    </div>
+  </div>
+  
+  <div id="status"></div>
+  
+  <script src="options.js"></script>
+</body>
+</html>

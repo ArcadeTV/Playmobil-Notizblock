@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playmobil Notizblock</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🧱 Playmobil Notizblock</h1>
+      <div class="header-actions">
+        <button id="btn-settings" class="icon-btn" title="Link-Einstellungen">⚙️</button>
+        <button id="btn-export-csv" class="icon-btn" title="Als CSV exportieren">📥</button>
+        <button id="btn-google-sheets" class="icon-btn" title="Zu Google Sheets">📊</button>
+      </div>
+    </header>
+    
+    <div id="view-main">
+      <div class="search-bar">
+        <input type="text" id="search-input" placeholder="Suchen...">
+      </div>
+      
+      <div id="entries-container">
+        <table id="entries-table">
+          <thead>
+            <tr>
+              <th>Nr.</th>
+              <th>Name</th>
+              <th>Notizen</th>
+              <th>Links</th>
+              <th>Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="entries-body">
+          </tbody>
+        </table>
+        <div id="empty-state" class="hidden">
+          <p>📋 Noch keine Einträge vorhanden.</p>
+          <p class="hint">Markiere eine Produktnummer auf einer Website und wähle "Produktnummer speichern" im Kontextmenü.</p>
+        </div>
+      </div>
+    </div>
+    
+    <div id="view-settings" class="hidden">
+      <div class="settings-header">
+        <button id="btn-back" class="icon-btn">← Zurück</button>
+        <h2>Link-Vorlagen</h2>
+      </div>
+      
+      <div id="templates-container">
+        <div id="templates-list"></div>
+        <button id="btn-add-template" class="btn-primary">+ Neue Vorlage</button>
+      </div>
+      
+      <div class="template-help">
+        <h3>Platzhalter:</h3>
+        <code>{partNumber}</code> - Die Produktnummer
+      </div>
+    </div>
+    
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Eintrag bearbeiten</h3>
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label>Produktnummer:</label>
+          <input type="text" id="edit-partnumber" readonly>
+        </div>
+        <div class="form-group">
+          <label>Name:</label>
+          <input type="text" id="edit-name" placeholder="z.B. Ritterhelm schwarz">
+        </div>
+        <div class="form-group">
+          <label>Notizen:</label>
+          <textarea id="edit-notes" placeholder="Zusätzliche Notizen..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Quell-URLs:</label>
+          <div id="edit-urls" class="url-list"></div>
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-edit" class="btn-secondary">Abbrechen</button>
+          <button id="btn-save-edit" class="btn-primary">Speichern</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Template Edit Modal -->
+    <div id="template-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3 id="template-modal-title">Vorlage bearbeiten</h3>
+        <input type="hidden" id="template-id">
+        <div class="form-group">
+          <label>Name:</label>
+          <input type="text" id="template-name" placeholder="z.B. PlaymoDB">
+        </div>
+        <div class="form-group">
+          <label>Icon (Emoji):</label>
+          <input type="text" id="template-icon" placeholder="🔍" maxlength="2">
+        </div>
+        <div class="form-group">
+          <label>URL-Vorlage:</label>
+          <input type="text" id="template-url" placeholder="https://example.com/part/{partNumber}">
+        </div>
+        <div class="modal-actions">
+          <button id="btn-cancel-template" class="btn-secondary">Abbrechen</button>
+          <button id="btn-save-template" class="btn-primary">Speichern</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Google Sheets Modal -->
+    <div id="sheets-modal" class="modal hidden">
+      <div class="modal-content">
+        <h3>Zu Google Sheets exportieren</h3>
+        <p class="hint">Die Daten werden als Tab-separierter Text in die Zwischenablage kopiert. Du kannst sie dann in Google Sheets einfügen (Strg+V).</p>
+        <div class="modal-actions">
+          <button id="btn-cancel-sheets" class="btn-secondary">Abbrechen</button>
+          <button id="btn-copy-sheets" class="btn-primary">In Zwischenablage kopieren</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Archives
+*.zip
+*.xpi
+*.crx
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+npm-debug.log*
+
+# Dependencies (falls später hinzugefügt)
+node_modules/
+package-lock.json
+
+# Build artifacts
+dist/
+build/
+web-ext-artifacts/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
