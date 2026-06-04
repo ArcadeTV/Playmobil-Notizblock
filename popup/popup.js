@@ -76,34 +76,81 @@ function renderEntries() {
   entriesTable.classList.remove('hidden');
   emptyState.classList.add('hidden');
   
-  entriesBody.innerHTML = filtered.map(entry => `
-    <tr data-id="${entry.id}">
-      <td><span class="part-number">${entry.partNumber}</span></td>
-      <td class="entry-name" title="${escapeHtml(entry.name || '')}">${escapeHtml(entry.name || '-')}</td>
-      <td class="entry-notes" title="${escapeHtml(entry.notes || '')}">${escapeHtml(entry.notes || '-')}</td>
-      <td>
-        <div class="link-icons">
-          ${linkTemplates.map(t => `
-            <a href="${t.urlTemplate.replace('{partNumber}', entry.partNumber)}" 
-               target="_blank" 
-               class="link-icon" 
-               title="${escapeHtml(t.name)}">
-              ${t.icon}
-            </a>
-          `).join('')}
-          ${entry.urls && entry.urls.length > 0 ? `
-            <a href="${entry.urls[0]}" target="_blank" class="link-icon" title="Original-Quelle">📄</a>
-          ` : ''}
-        </div>
-      </td>
-      <td>
-        <div class="action-btns">
-          <button class="action-btn edit" data-action="edit" data-id="${entry.id}" title="Bearbeiten">✏️</button>
-          <button class="action-btn delete" data-action="delete" data-id="${entry.id}" title="Löschen">🗑️</button>
-        </div>
-      </td>
-    </tr>
-  `).join('');
+  entriesBody.textContent = '';
+  filtered.forEach(entry => {
+    const tr = document.createElement('tr');
+    tr.dataset.id = entry.id;
+    
+    // Part number cell
+    const tdNum = document.createElement('td');
+    const spanNum = document.createElement('span');
+    spanNum.className = 'part-number';
+    spanNum.textContent = entry.partNumber;
+    tdNum.appendChild(spanNum);
+    tr.appendChild(tdNum);
+    
+    // Name cell
+    const tdName = document.createElement('td');
+    tdName.className = 'entry-name';
+    tdName.title = entry.name || '';
+    tdName.textContent = entry.name || '-';
+    tr.appendChild(tdName);
+    
+    // Notes cell
+    const tdNotes = document.createElement('td');
+    tdNotes.className = 'entry-notes';
+    tdNotes.title = entry.notes || '';
+    tdNotes.textContent = entry.notes || '-';
+    tr.appendChild(tdNotes);
+    
+    // Links cell
+    const tdLinks = document.createElement('td');
+    const divLinks = document.createElement('div');
+    divLinks.className = 'link-icons';
+    linkTemplates.forEach(t => {
+      const a = document.createElement('a');
+      a.href = t.urlTemplate.replace('{partNumber}', entry.partNumber);
+      a.target = '_blank';
+      a.className = 'link-icon';
+      a.title = t.name;
+      a.textContent = t.icon;
+      divLinks.appendChild(a);
+    });
+    if (entry.urls && entry.urls.length > 0) {
+      const aOrig = document.createElement('a');
+      aOrig.href = entry.urls[0];
+      aOrig.target = '_blank';
+      aOrig.className = 'link-icon';
+      aOrig.title = 'Original-Quelle';
+      aOrig.textContent = '📄';
+      divLinks.appendChild(aOrig);
+    }
+    tdLinks.appendChild(divLinks);
+    tr.appendChild(tdLinks);
+    
+    // Actions cell
+    const tdActions = document.createElement('td');
+    const divActions = document.createElement('div');
+    divActions.className = 'action-btns';
+    const btnEdit = document.createElement('button');
+    btnEdit.className = 'action-btn edit';
+    btnEdit.dataset.action = 'edit';
+    btnEdit.dataset.id = entry.id;
+    btnEdit.title = 'Bearbeiten';
+    btnEdit.textContent = '✏️';
+    divActions.appendChild(btnEdit);
+    const btnDelete = document.createElement('button');
+    btnDelete.className = 'action-btn delete';
+    btnDelete.dataset.action = 'delete';
+    btnDelete.dataset.id = entry.id;
+    btnDelete.title = 'Löschen';
+    btnDelete.textContent = '🗑️';
+    divActions.appendChild(btnDelete);
+    tdActions.appendChild(divActions);
+    tr.appendChild(tdActions);
+    
+    entriesBody.appendChild(tr);
+  });
 }
 
 function escapeHtml(text) {
@@ -124,19 +171,49 @@ function showMain() {
 }
 
 function renderTemplates() {
-  templatesList.innerHTML = linkTemplates.map(t => `
-    <div class="template-item" data-id="${t.id}">
-      <span class="template-icon">${t.icon}</span>
-      <div class="template-info">
-        <div class="template-name">${escapeHtml(t.name)}</div>
-        <div class="template-url">${escapeHtml(t.urlTemplate)}</div>
-      </div>
-      <div class="template-actions">
-        <button class="action-btn" data-action="edit-template" data-id="${t.id}" title="Bearbeiten">✏️</button>
-        <button class="action-btn delete" data-action="delete-template" data-id="${t.id}" title="Löschen">🗑️</button>
-      </div>
-    </div>
-  `).join('');
+  templatesList.textContent = '';
+  linkTemplates.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'template-item';
+    div.dataset.id = t.id;
+    
+    const spanIcon = document.createElement('span');
+    spanIcon.className = 'template-icon';
+    spanIcon.textContent = t.icon;
+    div.appendChild(spanIcon);
+    
+    const divInfo = document.createElement('div');
+    divInfo.className = 'template-info';
+    const divName = document.createElement('div');
+    divName.className = 'template-name';
+    divName.textContent = t.name;
+    divInfo.appendChild(divName);
+    const divUrl = document.createElement('div');
+    divUrl.className = 'template-url';
+    divUrl.textContent = t.urlTemplate;
+    divInfo.appendChild(divUrl);
+    div.appendChild(divInfo);
+    
+    const divActions = document.createElement('div');
+    divActions.className = 'template-actions';
+    const btnEdit = document.createElement('button');
+    btnEdit.className = 'action-btn';
+    btnEdit.dataset.action = 'edit-template';
+    btnEdit.dataset.id = t.id;
+    btnEdit.title = 'Bearbeiten';
+    btnEdit.textContent = '✏️';
+    divActions.appendChild(btnEdit);
+    const btnDelete = document.createElement('button');
+    btnDelete.className = 'action-btn delete';
+    btnDelete.dataset.action = 'delete-template';
+    btnDelete.dataset.id = t.id;
+    btnDelete.title = 'Löschen';
+    btnDelete.textContent = '🗑️';
+    divActions.appendChild(btnDelete);
+    div.appendChild(divActions);
+    
+    templatesList.appendChild(div);
+  });
 }
 
 // Edit Entry Modal
@@ -151,9 +228,14 @@ function openEditModal(id) {
   document.getElementById('edit-notes').value = entry.notes || '';
   
   const urlsContainer = document.getElementById('edit-urls');
-  urlsContainer.innerHTML = (entry.urls || []).map(url => 
-    `<a href="${escapeHtml(url)}" target="_blank">${escapeHtml(url)}</a>`
-  ).join('');
+  urlsContainer.textContent = '';
+  (entry.urls || []).forEach(url => {
+    const a = document.createElement('a');
+    a.href = url;
+    a.target = '_blank';
+    a.textContent = url;
+    urlsContainer.appendChild(a);
+  });
   
   editModal.classList.remove('hidden');
 };

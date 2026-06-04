@@ -19,22 +19,47 @@ function setupEventListeners() {
 
 function renderTemplates() {
   const container = document.getElementById('templates-list');
+  container.textContent = '';
   
   if (linkTemplates.length === 0) {
-    container.innerHTML = '<p style="color: #666; padding: 20px 0;">Keine Vorlagen vorhanden.</p>';
+    const p = document.createElement('p');
+    p.style.cssText = 'color: #666; padding: 20px 0;';
+    p.textContent = 'Keine Vorlagen vorhanden.';
+    container.appendChild(p);
     return;
   }
   
-  container.innerHTML = linkTemplates.map(t => `
-    <div class="template-item" data-id="${t.id}">
-      <span class="template-icon">${t.icon}</span>
-      <div class="template-info">
-        <div class="template-name">${escapeHtml(t.name)}</div>
-        <div class="template-url">${escapeHtml(t.urlTemplate)}</div>
-      </div>
-      <button class="btn btn-danger" onclick="deleteTemplate('${t.id}')">Löschen</button>
-    </div>
-  `).join('');
+  linkTemplates.forEach(t => {
+    const div = document.createElement('div');
+    div.className = 'template-item';
+    div.dataset.id = t.id;
+    
+    const spanIcon = document.createElement('span');
+    spanIcon.className = 'template-icon';
+    spanIcon.textContent = t.icon;
+    div.appendChild(spanIcon);
+    
+    const divInfo = document.createElement('div');
+    divInfo.className = 'template-info';
+    const divName = document.createElement('div');
+    divName.className = 'template-name';
+    divName.textContent = t.name;
+    divInfo.appendChild(divName);
+    const divUrl = document.createElement('div');
+    divUrl.className = 'template-url';
+    divUrl.textContent = t.urlTemplate;
+    divInfo.appendChild(divUrl);
+    div.appendChild(divInfo);
+    
+    const btnDelete = document.createElement('button');
+    btnDelete.className = 'btn btn-danger';
+    btnDelete.textContent = 'Löschen';
+    btnDelete.dataset.id = t.id;
+    btnDelete.addEventListener('click', () => deleteTemplate(t.id));
+    div.appendChild(btnDelete);
+    
+    container.appendChild(div);
+  });
 }
 
 function escapeHtml(text) {
@@ -71,7 +96,7 @@ async function addTemplate() {
   showStatus('Vorlage hinzugefügt!', 'success');
 }
 
-window.deleteTemplate = async function(id) {
+async function deleteTemplate(id) {
   if (!confirm('Vorlage wirklich löschen?')) return;
   
   linkTemplates = linkTemplates.filter(t => t.id !== id);

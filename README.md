@@ -2,6 +2,8 @@
 
 Eine Firefox-Extension für Playmobil-Sammler zum Erfassen und Verwalten von Ersatzteil-Nummern.
 
+> **Hinweis:** Diese Extension ist ein unabhängiges Open-Source-Projekt und steht in keiner Verbindung zur Playmobil® / geobra Brandstätter Gruppe.
+
 ## Features
 
 - **Produktnummern erfassen**: Markiere eine Produktnummer auf einer Website, Rechtsklick → "Produktnummer speichern"
