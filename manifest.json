@@ -11,7 +11,8 @@
     "activeTab",
     "storage",
     "contextMenus",
-    "clipboardWrite"
+    "clipboardWrite",
+    "https://playmodb.org/*"
   ],
   "background": {
     "scripts": ["background.js"]

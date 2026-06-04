@@ -10,6 +10,52 @@ function normalizePartNumber(text) {
   return text.replace(/\D/g, '');
 }
 
+// === PlaymoDB Lookup ===
+function htmlToText(html) {
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  return doc.body?.textContent ?? "";
+}
+
+function extractGermanName(html) {
+  const text = htmlToText(html);
+  // Suche nach "German Name: XYZ" im Text
+  const match = text.match(/German\s*Name:\s*([^\r\n]+)/i);
+  if (match) {
+    return match[1].replace(/\s+/g, " ").trim();
+  }
+  // Alternativ: Suche nach dem deutschen Suchlink (lang=de)
+  const linkMatch = html.match(/textsearch\.pl\?text=([^;]+);lang=de/);
+  if (linkMatch) {
+    return decodeURIComponent(linkMatch[1]).replace(/\+/g, " ");
+  }
+  return null;
+}
+
+async function lookupGermanPartName(partnum) {
+  console.log('lookupGermanPartName called with:', partnum);
+  if (!/^\d{6,8}$/.test(partnum)) {
+    console.log('Invalid partnum format');
+    return null;
+  }
+  
+  try {
+    const url = `https://playmodb.org/cgi-bin/showpart.pl?partnum=${encodeURIComponent(partnum)}`;
+    console.log('Fetching:', url);
+    const response = await fetch(url);
+    console.log('Response status:', response.status);
+    if (!response.ok) return null;
+    
+    const html = await response.text();
+    console.log('HTML length:', html.length);
+    const name = extractGermanName(html);
+    console.log('Extracted name:', name);
+    return name;
+  } catch (e) {
+    console.error('PlaymoDB lookup failed:', e);
+    return null;
+  }
+}
+
 // Eintrag speichern
 async function savePartEntry(partNumber, url, selectedText) {
   const data = await browser.storage.local.get('partEntries');
@@ -25,13 +71,15 @@ async function savePartEntry(partNumber, url, selectedText) {
     }
     entries[existingIndex].updatedAt = new Date().toISOString();
   } else {
-    // Neuen Eintrag erstellen
+    // Neuen Eintrag erstellen - Name wird von PlaymoDB geholt
+    const nameDe = await lookupGermanPartName(partNumber);
+    
     entries.push({
       id: Date.now().toString(),
       partNumber: partNumber,
       originalText: selectedText,
       urls: [url],
-      name: '',
+      name: nameDe || '',
       notes: '',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
