@@ -23,7 +23,16 @@ document.addEventListener('DOMContentLoaded', async () => {
   await loadData();
   renderEntries();
   setupEventListeners();
+  displayVersion();
 });
+
+function displayVersion() {
+  const manifest = browser.runtime.getManifest();
+  const versionFooter = document.getElementById('version-footer');
+  if (versionFooter) {
+    versionFooter.textContent = `v${manifest.version}`;
+  }
+}
 
 async function loadData() {
   entries = await browser.runtime.sendMessage({ action: 'getEntries' });

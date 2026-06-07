@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Playmobil Ersatzteile Notizblock",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Virtueller Notizblock für Playmobil-Sammler zum Erfassen und Verwalten von Ersatzteil-Nummern",
   "icons": {
     "48": "icons/icon-48.svg",

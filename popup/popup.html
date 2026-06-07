@@ -9,7 +9,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>🧱 Playmobil Notizblock</h1>
+      <h1>🧱 Playmobil Notizblock <span id="version" class="version"></span></h1>
       <div class="header-actions">
         <button id="btn-settings" class="icon-btn" title="Link-Einstellungen">⚙️</button>
         <button id="btn-export-csv" class="icon-btn" title="Als CSV exportieren">📥</button>
@@ -123,6 +123,10 @@
         </div>
       </div>
     </div>
+    
+    <footer class="popup-footer">
+      <span id="version-footer" class="version-text"></span>
+    </footer>
   </div>
   
   <script src="popup.js"></script>

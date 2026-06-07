@@ -8,6 +8,7 @@ Eine Firefox-Extension für Playmobil-Sammler zum Erfassen und Verwalten von Ers
 
 - **Produktnummern erfassen**: Markiere eine Produktnummer auf einer Website, Rechtsklick → "Produktnummer speichern"
 - **Automatische Normalisierung**: Egal ob `30 79 54 73` oder `30795473` - die Nummer wird immer ohne Leerzeichen gespeichert
+- **Automatische Bezeichnung**: Der deutsche Teilename wird automatisch von PlaymoDB abgerufen
 - **URL-Referenz**: Die Quell-URL wird automatisch mit gespeichert
 - **Editierbare Tabelle**: Name und Notizen zu jedem Eintrag hinzufügen
 - **Dynamische Links**: Schnellzugriff auf PlaymoDB, Playmobil Shop, eBay etc. per Icon
@@ -17,10 +18,22 @@ Eine Firefox-Extension für Playmobil-Sammler zum Erfassen und Verwalten von Ers
 
 ## Installation
 
-1. Firefox öffnen
-2. `about:debugging` in die Adressleiste eingeben
+### Option 1: Mozilla Add-ons (empfohlen)
+
+Installiere die Extension direkt aus dem offiziellen Mozilla Add-ons Store:
+
+👉 **[Playmobil Ersatzteile Notizblock auf addons.mozilla.org](https://addons.mozilla.org/de/firefox/addon/playmobil-ersatzteile-liste/)**
+
+### Option 2: Lokale Installation (Entwickler-Version)
+
+Für die neueste Entwicklerversion mit allen aktuellen Features:
+
+1. Repository klonen oder als ZIP herunterladen
+2. Firefox öffnen → `about:debugging` eingeben
 3. "Dieser Firefox" → "Temporäres Add-on laden"
 4. Die `manifest.json` aus diesem Ordner auswählen
+
+> **Hinweis:** Bei temporärer Installation muss das Add-on nach jedem Browser-Neustart erneut geladen werden. Für eine permanente lokale Installation kann die Extension über `about:addons` → Zahnrad → "Add-on aus Datei installieren" als signierte `.xpi`-Datei installiert werden.
 
 ## Verwendung
 

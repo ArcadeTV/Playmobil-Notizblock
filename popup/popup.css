@@ -423,3 +423,16 @@ header h1 {
 ::-webkit-scrollbar-thumb:hover {
   background: #bbb;
 }
+
+/* Footer */
+.popup-footer {
+  padding: 6px 16px;
+  background: #f8f9fa;
+  border-top: 1px solid #e0e0e0;
+  text-align: right;
+}
+
+.version-text {
+  font-size: 11px;
+  color: #999;
+}
